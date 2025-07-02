@@ -7,9 +7,9 @@ Tenha em mente que temos apenas 1h para finalizar essa pendência. O objetivo é
 
 ## Endpoints
 - GET /bairros-geojson
-  - Exemplo de resposta em `src/backend/bairros-geojson.json`
+    - Exemplo de resposta em `src/backend/bairros-geojson.json`
 - GET /populacao
-  - Exemplo de resposta em `src/backend/populacao.json`
+    - Exemplo de resposta em `src/backend/populacao.json`
 
 _(Essa API fica disponível assim que você rodar o projeto localmente`)._
 
