@@ -19,7 +19,7 @@ _(Essa API fica disponível assim que você rodar o projeto localmente`)._
 
 
 ## Rodando a aplicação localmente
-Certifique-se de que você tenha o Node 18 instalado (`node -v`). Caso não, você pode fazer isso utilizando o [nvm](https://github.com/nvm-sh/nvm#installing-and-updating). Na raiz do projeto, execute:
+Certifique-se de que você tenha o Node 20 instalado (`node -v`). Caso não, você pode fazer isso utilizando o [nvm](https://github.com/nvm-sh/nvm#installing-and-updating). Na raiz do projeto, execute:
 
 ```
 nvm install
