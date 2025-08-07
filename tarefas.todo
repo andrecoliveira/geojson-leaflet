@@ -1,0 +1,9 @@
+- Criar componente para exibir o popup com os dados do bairro selecionado
+- Inserir as solicitações em um hook
+- Aplicar lazy loading no componente PopulationPainel
+- Criar um HOC para ser utilizado em caso de loading de dados na interface
+- Adicionar o key como indexador ao utilizar o map
+- Validar os tipos das props em tempo de desenvolvimento (propTypes)
+- Formatar o número de pessoas
+- Pattern Composition no mapa
+- Solicitar o ajuste no backend para solicitar os dados da população pelo id do bairro selecionado

@@ -1,20 +1,30 @@
-import 'leaflet/dist/leaflet.css'
-import { MapContainer } from 'react-leaflet/MapContainer'
-import { TileLayer } from 'react-leaflet/TileLayer'
+import { lazy, Suspense } from "react";
+import { Map } from "./components/map";
+import useAppModel from "./App.model";
+
+const PopulationPainel = lazy(() => import("./components/PopulationPainel"));
 
 function App() {
+  const { state, onEachFeature, isLoading } = useAppModel();
+
   return (
     <>
-      <MapContainer
-        style={{ height: '100vh' }}
-        bounds={[[-23.234708, -45.928813], [-23.198917, -45.900761]]}
-        zoom={15}
-      >
-        <TileLayer
-          url="https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=BcCw9iWXRyBExU9XfTBr"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      <Map.Root>
+        <Map.TyleLayer />
+        <Map.GeoJson
+          geoLocation={state.geoLocation}
+          onEachFeature={onEachFeature}
         />
-      </MapContainer>
+      </Map.Root>
+
+      {/* Exibe um fallback enquanto o componente está sendo carregado. */}
+      <Suspense fallback={<div>Carregando painel...</div>}>
+        <PopulationPainel
+          isLoading={isLoading}
+          neighborhoodSelected={state.neighborhoodSelected}
+          population={state.population}
+        />
+      </Suspense>
     </>
   );
 }
