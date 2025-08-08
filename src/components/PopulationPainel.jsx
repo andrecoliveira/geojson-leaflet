@@ -10,9 +10,7 @@ function PopulationPainel({ neighborhoodSelected, population }) {
     <div
       className="overlay"
       onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          setIsOpen(false);
-        }
+        if (e.target === e.currentTarget) setIsOpen(false);
       }}
     >
       <div className="popup">
@@ -37,10 +35,13 @@ PopulationPainel.propTypes = {
   neighborhoodSelected: PropTypes.shape({
     name: PropTypes.string.isRequired,
   }),
-  population: PropTypes.arrayOf(
-    PropTypes.shape({
-      ano: PropTypes.string.isRequired,
-      populacao: PropTypes.number.isRequired,
-    })
-  ).isRequired,
+  population: PropTypes.oneOfType([
+    PropTypes.arrayOf(
+      PropTypes.shape({
+        ano: PropTypes.string.isRequired,
+        populacao: PropTypes.number.isRequired,
+      })
+    ),
+    PropTypes.oneOf([null]),
+  ]),
 };

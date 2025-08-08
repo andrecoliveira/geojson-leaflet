@@ -17,14 +17,15 @@ function App() {
         />
       </Map.Root>
 
-      {/* Exibe um fallback enquanto o componente está sendo carregado. */}
-      <Suspense fallback={<div>Carregando painel...</div>}>
-        <PopulationPainel
-          isLoading={isLoading}
-          neighborhoodSelected={state.neighborhoodSelected}
-          population={state.population}
-        />
-      </Suspense>
+      {state.neighborhoodSelected && (
+        <Suspense fallback={<div>Carregando painel...</div>}>
+          <PopulationPainel
+            isLoading={isLoading}
+            neighborhoodSelected={state.neighborhoodSelected}
+            population={state.population}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

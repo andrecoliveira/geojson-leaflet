@@ -6,21 +6,27 @@ export default function useGeoLocation() {
   const [isError, setIsError] = useState(false);
 
   useEffect(() => {
-    fetch("/bairros-geojson")
-      .then((res) => res.json())
-      .then((data) => {
+    const fetchData = async () => {
+      try {
+        const res = await fetch("/bairros-geojson");
+        if (!res.ok) throw new Error("Erro ao buscar dados");
+        const data = await res.json();
         setGeoLocation(data);
-      })
-      .catch(() => {
+      } catch (error) {
+        console.error(error);
         setIsError(true);
-      })
-      .finally(() => {
+      } finally {
         setIsLoading(false);
-      });
+      }
+    };
+
+    fetchData();
   }, []);
 
   return { geoLocation, isLoading, isError };
 }
+
+// Usando bibliotecas externas
 
 // const ONE_MINUTE = 60 * 1000
 // export default function useGeoLocation() {
